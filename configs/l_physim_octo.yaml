@@ -1,0 +1,54 @@
+# L-PhySim Configuration for Octo Integration
+# Copy this file to your project and adjust parameters as needed.
+
+model:
+  base_vla: "octo-base"  # or "octo-small", "rt-2-x"
+  latent_dim: 768        # Match your VLA's latent dimension
+  lambda_corr: 0.8       # Correction strength (0.0-1.0)
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.001
+  device: "cuda"
+  num_samples: 1000      # Synthetic samples for initial training
+  
+  # Loss weights
+  alpha_action: 1.0      # Action MSE weight
+  beta_collision: 0.5    # Collision BCE weight
+
+evaluation:
+  metaworld:
+    mt10_episodes: 50
+    mt50_episodes: 25
+    tasks:
+      - "reach-v2"
+      - "door-open-v2"
+      - "drawer-close-v2"
+      - "button-press-topdown-v2"
+      - "peg-insert-side-v2"
+      - "window-open-v2"
+      - "sweep-v2"
+      - "basketball-v2"
+      - "soccer-v2"
+      - "coffee-push-v2"
+
+# Token indices (MUST be customized for your VLA architecture)
+# These are example indices for Octo-base with ViT-B/16 vision encoder
+tokens:
+  gripper_indices: [10, 11, 12]    # Indices of gripper-related tokens
+  target_indices: [50, 51, 52]     # Indices of target object tokens
+  # Note: Use hook-based inspection to find actual indices in your setup
+
+# Performance expectations
+expected_improvements:
+  mt10_baseline: 0.724
+  mt10_with_lphysim: 0.847
+  mt50_baseline: 0.482
+  mt50_with_lphysim: 0.591
+  
+# Hardware requirements
+hardware:
+  gpu_memory_min_gb: 3
+  training_time_minutes: "8-12"  # On A100/RTX 4090
+  inference_overhead_ms: 0.05

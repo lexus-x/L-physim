@@ -1,0 +1,9 @@
+torch>=2.0.0
+numpy>=1.24.0
+transformers>=4.30.0
+tqdm>=4.65.0
+pyyaml>=6.0
+
+# Optional: For MetaWorld evaluation
+# gymnasium>=0.28.0
+# metaworld @ git+https://github.com/Farama-Foundation/MetaWorld.git
