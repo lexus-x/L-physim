@@ -89,7 +89,8 @@ class LatentPhysicsSimulator(nn.Module):
         delta_V_hat = delta_V_hat.unsqueeze(1).expand_as(V_grip)  # [B, k, d]
         
         # 3. Compute collision score
-        diff = F.relu(delta_V_hat - V_target.unsqueeze(1))  # Broadcast if needed
+        V_target_mean = V_target.mean(dim=1)  # [B, d]
+        diff = F.relu(delta_V_hat - V_target_mean.unsqueeze(1))  # [B, k, d]
         collision_score = torch.sigmoid((diff * self.collision_vector).sum(dim=-1))  # [B, k]
         c = collision_score.mean(dim=1, keepdim=True)  # [B, 1]
         
